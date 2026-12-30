@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sitemap - FBH India</title>
+    
+    <link rel="stylesheet" href="style.css">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* =========================================
+           SITEMAP SPECIFIC STYLES
+           ========================================= */
+        
+        :root {
+            --card-bg: rgba(255, 255, 255, 0.03);
+            --card-border: rgba(255, 255, 255, 0.1);
+            --card-hover-bg: rgba(255, 255, 255, 0.08);
+            --accent-color: #FF6600;
+        }
+
+        body {
+            background-color: #121212;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(255, 102, 0, 0.08) 0%, transparent 40%),
+                radial-gradient(circle at 90% 80%, rgba(37, 211, 102, 0.05) 0%, transparent 40%);
+            min-height: 100vh;
+            color: #fff;
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+        }
+
+        /* Navbar Styling */
+        .navbar {
+            position: fixed; 
+            top: 0; 
+            width: 100%; 
+            z-index: 1000; 
+            background: rgba(18,18,18,0.95); 
+            backdrop-filter: blur(10px); 
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .nav-container {
+            padding: 10px 5%; 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        /* LOGO IMAGE STYLE */
+        .nav-logo-img {
+            height: 50px; /* Adjust height as needed */
+            width: auto;
+            object-fit: contain;
+            display: block;
+        }
+
+        /* Hero Section */
+        .sitemap-hero {
+            text-align: center;
+            padding: 140px 20px 60px;
+            position: relative;
+        }
+
+        .sitemap-hero h1 {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            background: linear-gradient(to right, #fff, #ccc);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 15px;
+            letter-spacing: -1px;
+        }
+
+        .sitemap-hero p {
+            color: rgba(255, 255, 255, 0.6);
+            max-width: 600px;
+            margin: 0 auto 40px;
+            font-size: 1.1rem;
+        }
+
+        /* Search Bar */
+        .search-wrapper {
+            position: relative;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 18px 25px 18px 50px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 50px;
+            color: #fff;
+            font-size: 1.1rem;
+            outline: none;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+            box-sizing: border-box;
+        }
+
+        .search-input:focus {
+            background: rgba(255, 255, 255, 0.15);
+            border-color: var(--accent-color);
+            box-shadow: 0 0 20px rgba(255, 102, 0, 0.3);
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        /* Grid Layout */
+        .sitemap-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+            padding-bottom: 100px;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding-left: 20px;
+            padding-right: 20px;
+        }
+
+        /* Card Design */
+        .sitemap-card {
+            display: flex;
+            align-items: center;
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            padding: 20px;
+            border-radius: 12px;
+            text-decoration: none;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+            animation: fadeIn 0.5s ease forwards;
+            opacity: 0;
+        }
+
+        .sitemap-card:hover {
+            background: var(--card-hover-bg);
+            border-color: var(--accent-color);
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+        }
+
+        .sitemap-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 4px; height: 100%;
+            background: var(--accent-color);
+            transform: scaleY(0);
+            transition: transform 0.3s ease;
+            transform-origin: bottom;
+        }
+
+        .sitemap-card:hover::before {
+            transform: scaleY(1);
+        }
+
+        .card-icon {
+            width: 50px;
+            height: 50px;
+            background: rgba(255, 102, 0, 0.1);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            color: var(--accent-color);
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+            flex-shrink: 0;
+        }
+
+        .sitemap-card:hover .card-icon {
+            background: var(--accent-color);
+            color: #fff;
+            transform: rotate(360deg);
+        }
+
+        .card-info { flex-grow: 1; overflow: hidden; }
+        
+        .card-title {
+            color: #fff;
+            font-weight: 600;
+            font-size: 1.05rem;
+            margin-bottom: 4px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .card-url {
+            color: rgba(255, 255, 255, 0.4);
+            font-size: 0.75rem;
+            font-family: monospace;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .card-arrow {
+            color: rgba(255, 255, 255, 0.2);
+            font-size: 0.9rem;
+            transition: 0.3s;
+        }
+
+        .sitemap-card:hover .card-arrow {
+            color: var(--accent-color);
+            transform: translateX(5px);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .no-results {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 40px;
+            color: rgba(255, 255, 255, 0.5);
+            display: none;
+            font-size: 1.2rem;
+        }
+
+        @media (max-width: 768px) {
+            .sitemap-hero { padding-top: 100px; }
+            .sitemap-grid { gap: 15px; }
+            .sitemap-card { padding: 15px; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="https://fbhindia.com/">
+                <img src="https://fbhindia.com/images/logo-inverse.png" alt="FBH India Logo" class="nav-logo-img">
+            </a>
+            
+            <a href="https://fbhindia.com/" style="color:rgba(255,255,255,0.7); text-decoration:none; font-size:0.9rem; transition:color 0.3s;">
+                <i class="fas fa-arrow-left"></i> Home
+            </a>
+        </div>
+    </nav>
+
+    <header class="sitemap-hero">
+        <h1 class="text-shadow">Directory</h1>
+        <p>Explore all our rental services, tents, and event solutions.</p>
+        
+        <div class="search-wrapper">
+            <i class="fas fa-search search-icon"></i>
+            <input type="text" id="sitemapSearch" class="search-input" placeholder="Search pages (e.g., German, Stage, Tent)...">
+        </div>
+    </header>
+
+    <main class="sitemap-grid" id="linkGrid">
+        
+        <a href="https://fbhindia.com/" class="sitemap-card">
+            <div class="card-icon"><i class="fas fa-home"></i></div>
+            <div class="card-info">
+                <div class="card-title">Homepage</div>
+                <div class="card-url">/</div>
+            </div>
+            <i class="fas fa-chevron-right card-arrow"></i>
+        </a>
+
+        <a href="https://fbhindia.com/about" class="sitemap-card">
+            <div class="card-icon"><i class="fas fa-user-tie"></i></div>
+            <div class="card-info">
+                <div class="card-title">About Us</div>
+                <div class="card-url">/about</div>
+            </div>
+            <i class="fas fa-chevron-right card-arrow"></i>
+        </a>
+
+        <a href="https://fbhindia.com/gallery" class="sitemap-card">
+            <div class="card-icon"><i class="fas fa-images"></i></div>
+            <div class="card-info">
+                <div class="card-title">Gallery</div>
+                <div class="card-url">/gallery</div>
+            </div>
+            <i class="fas fa-chevron-right card-arrow"></i>
+        </a>
+
+        <a href="https://fbhindia.com/contact" class="sitemap-card">
+            <div class="card-icon"><i class="fas fa-envelope-open-text"></i></div>
+            <div class="card-info">
+                <div class="card-title">Contact Us</div>
+                <div class="card-url">/contact</div>
+            </div>
+            <i class="fas fa-chevron-right card-arrow"></i>
+        </a>
+
+        <a href="https://fbhindia.com/blogs/" class="sitemap-card">
+            <div class="card-icon"><i class="fas fa-newspaper"></i></div>
+            <div class="card-info">
+                <div class="card-title">Blogs</div>
+                <div class="card-url">/blogs/</div>
+            </div>
+            <i class="fas fa-chevron-right card-arrow"></i>
+        </a>
+
+        <a href="https://fbhindia.com/aluminium-hanger-tent-on-rent" class="sitemap-card">
+            <div class="card-icon"><i class="fas fa-campground"></i></div>
+            <div class="card-info">
+                <div class="card-title">Aluminium Hanger Tent</div>
+                <div class="card-url">/aluminium-hanger-tent-on-rent</div>
+            </div>
+            <i class="fas fa-chevron-right card-arrow"></i>
+        </a>
+
+        <a href="https://fbhindia.com/german-hanger-tent-on-rent" class="sitemap-card">
+            <div class="card-icon"><i class="fas fa-warehouse"></i></div>
+            <div class="card-info">
+                <div class="card-title">German Hanger Tent</div>
+                <div class="card-url">/german-hanger-tent-on-rent</div>
+            </div>
+            <i class="fas fa-chevron-right card-arrow"></i>
+        </a>
+
+        <a href="https://fbhindia.com/german-hanger-tent-dome" class="sitemap-card">
+            <div class="card-icon"><i class="fas fa-landmark"></i></div>
+            <div class="card-info">
+                <div class="card-title">German Hanger Dome</div>
+                <div class="card-url">/german-hanger-tent-dome</div>
+            </div>
+            <i class="fas fa-chevron-right card-arrow"></i>
+        </a>
+
+        <a href="https://fbhindia.com/mojo-barricade-on-rent" class="sitemap-card">
+            <div class="card-icon"><i class="fas fa-shield-alt"></i></div>
+            <div class="card-info">
+                <div class="card-title">Mojo Barricade</div>
+                <div class="card-url">/mojo-barricade-on-rent</div>
+            </div>
+            <i class="fas fa-chevron-right card-arrow"></i>
+        </a>
+
+        <a href="https://fbhindia.com/pagoda-tent-on-rent" class="sitemap-card">
+            <div class="card-icon"><i class="fas fa-tree"></i></div>
+            <div class="card-info">
+                <div class="card-title">Pagoda Tent</div>
+                <div class="card-url">/pagoda-tent-on-rent</div>
+            </div>
+            <i class="fas fa-chevron-right card-arrow"></i>
+        </a>
+
+        <a href="https://fbhindia.com/que-manager-on-rent" class="sitemap-card">
+            <div class="card-icon"><i class="fas fa-users-cog"></i></div>
+            <div class="card-info">
+                <div class="card-title">Que Manager</div>
+                <div class="card-url">/que-manager-on-rent</div>
+            </div>
+            <i class="fas fa-chevron-right card-arrow"></i>
+        </a>
+
+        <a href="https://fbhindia.com/safe-house-tent-on-rent" class="sitemap-card">
+            <div class="card-icon"><i class="fas fa-lock"></i></div>
+            <div class="card-info">
+                <div class="card-title">Safe House Tent</div>
+                <div class="card-url">/safe-house-tent-on-rent</div>
+            </div>
+            <i class="fas fa-chevron-right card-arrow"></i>
+        </a>
+
+        <a href="https://fbhindia.com/stage-on-rent" class="sitemap-card">
+            <div class="card-icon"><i class="fas fa-microphone-alt"></i></div>
+            <div class="card-info">
+                <div class="card-title">Stage Rental</div>
+                <div class="card-url">/stage-on-rent</div>
+            </div>
+            <i class="fas fa-chevron-right card-arrow"></i>
+        </a>
+
+        <a href="https://fbhindia.com/swiss-tent-on-rent-jaipur" class="sitemap-card">
+            <div class="card-icon"><i class="fas fa-bed"></i></div>
+            <div class="card-info">
+                <div class="card-title">Swiss Tent (Jaipur)</div>
+                <div class="card-url">/swiss-tent-on-rent-jaipur</div>
+            </div>
+            <i class="fas fa-chevron-right card-arrow"></i>
+        </a>
+
+        <a href="https://fbhindia.com/waterproof-exhibition-dome-rent-jaipur" class="sitemap-card">
+            <div class="card-icon"><i class="fas fa-umbrella"></i></div>
+            <div class="card-info">
+                <div class="card-title">Waterproof Exhibition Dome</div>
+                <div class="card-url">/waterproof-exhibition-dome-rent-jaipur</div>
+            </div>
+            <i class="fas fa-chevron-right card-arrow"></i>
+        </a>
+
+        <a href="https://fbhindia.com/tent-house-decoration-jaipur" class="sitemap-card">
+            <div class="card-icon"><i class="fas fa-gem"></i></div>
+            <div class="card-info">
+                <div class="card-title">Tent House Decoration</div>
+                <div class="card-url">/tent-house-decoration-jaipur</div>
+            </div>
+            <i class="fas fa-chevron-right card-arrow"></i>
+        </a>
+
+        <a href="https://fbhindia.com/luxury-dome-rent-jaipur" class="sitemap-card">
+            <div class="card-icon"><i class="fas fa-star"></i></div>
+            <div class="card-info">
+                <div class="card-title">Luxury Dome Rental</div>
+                <div class="card-url">/luxury-dome-rent-jaipur</div>
+            </div>
+            <i class="fas fa-chevron-right card-arrow"></i>
+        </a>
+
+        <a href="https://fbhindia.com/german-hanger-tent-rentals-jaipur-blog" class="sitemap-card">
+            <div class="card-icon"><i class="fas fa-rss"></i></div>
+            <div class="card-info">
+                <div class="card-title">Blog: German Hanger Jaipur</div>
+                <div class="card-url">/german-hanger-tent-rentals...</div>
+            </div>
+            <i class="fas fa-chevron-right card-arrow"></i>
+        </a>
+
+        <a href="https://fbhindia.com/german-hanger-tent-on-rent1" class="sitemap-card">
+            <div class="card-icon"><i class="fas fa-warehouse"></i></div>
+            <div class="card-info">
+                <div class="card-title">German Hanger Variant 1</div>
+                <div class="card-url">/german-hanger-tent-on-rent1</div>
+            </div>
+            <i class="fas fa-chevron-right card-arrow"></i>
+        </a>
+
+        <a href="https://fbhindia.com/aluminium-hanger-tent-on-rent1" class="sitemap-card">
+            <div class="card-icon"><i class="fas fa-campground"></i></div>
+            <div class="card-info">
+                <div class="card-title">Aluminium Hanger Variant 1</div>
+                <div class="card-url">/aluminium-hanger-tent-on-rent1</div>
+            </div>
+            <i class="fas fa-chevron-right card-arrow"></i>
+        </a>
+
+        <a href="https://fbhindia.com/que-manager-on-rent" class="sitemap-card">
+            <div class="card-icon"><i class="fas fa-link"></i></div>
+            <div class="card-info">
+                <div class="card-title">Que Manager (Ref)</div>
+                <div class="card-url">/que-manager-on-rent</div>
+            </div>
+            <i class="fas fa-chevron-right card-arrow"></i>
+        </a>
+
+        <a href="https://fbhindia.com/pagoda-tent-on-rent" class="sitemap-card">
+            <div class="card-icon"><i class="fas fa-link"></i></div>
+            <div class="card-info">
+                <div class="card-title">Pagoda Tent (Ref)</div>
+                <div class="card-url">/pagoda-tent-on-rent</div>
+            </div>
+            <i class="fas fa-chevron-right card-arrow"></i>
+        </a>
+
+        <a href="https://fbhindia.com/stage-on-rent" class="sitemap-card">
+            <div class="card-icon"><i class="fas fa-link"></i></div>
+            <div class="card-info">
+                <div class="card-title">Stage Rental (Ref)</div>
+                <div class="card-url">/stage-on-rent</div>
+            </div>
+            <i class="fas fa-chevron-right card-arrow"></i>
+        </a>
+
+        <a href="https://fbhindia.com/mojo-barricade-on-rent" class="sitemap-card">
+            <div class="card-icon"><i class="fas fa-link"></i></div>
+            <div class="card-info">
+                <div class="card-title">Mojo Barricade (Ref)</div>
+                <div class="card-url">/mojo-barricade-on-rent</div>
+            </div>
+            <i class="fas fa-chevron-right card-arrow"></i>
+        </a>
+        
+        <a href="https://fbhindia.com/blog-german-hanger-vs-aluminium" class="sitemap-card">
+            <div class="card-icon"><i class="fas fa-link"></i></div>
+            <div class="card-info">
+                <div class="card-title">German Hanger vs. Aluminium Tent (Ref)</div>
+                <div class="card-url">/blog-german-hanger-vs-aluminium</div>
+            </div>
+            <i class="fas fa-chevron-right card-arrow"></i>
+        </a>
+        
+         <a href="https://fbhindia.com/blog-german-hanger-vs-aluminium" class="sitemap-card">
+            <div class="card-icon"><i class="fas fa-link"></i></div>
+            <div class="card-info">
+                <div class="card-title">High-Quality Barricade Rentals: The Backbone of Safe Event Infrastructure (Ref)</div>
+                <div class="card-url">/barricade-rentals-jaipur-event-infrastructure</div>
+            </div>
+            <i class="fas fa-chevron-right card-arrow"></i>
+        </a>
+        <a href="https://fbhindia.com/best-tent-house-jaipur-royal-wedding" class="sitemap-card">
+            <div class="card-icon"><i class="fas fa-link"></i></div>
+            <div class="card-info">
+                <div class="card-title">Best Tent House in Jaipur for Royal Weddings | Luxury German Hangers & Domes by FBH Events (Ref)</div>
+                <div class="card-url">/best-tent-house-jaipur-royal-wedding</div>
+            </div>
+            <i class="fas fa-chevron-right card-arrow"></i>
+        </a>
+
+        <div class="no-results" id="noResults">
+            <i class="fas fa-search-minus" style="font-size: 2rem; margin-bottom: 10px; display:block;"></i>
+            No pages found matching your search.
+        </div>
+
+    </main>
+
+    <script>
+        // Search Functionality
+        const searchInput = document.getElementById('sitemapSearch');
+        const cards = document.querySelectorAll('.sitemap-card');
+        const noResults = document.getElementById('noResults');
+
+        searchInput.addEventListener('keyup', (e) => {
+            const term = e.target.value.toLowerCase();
+            let hasVisible = false;
+
+            cards.forEach(card => {
+                const title = card.querySelector('.card-title').textContent.toLowerCase();
+                const url = card.querySelector('.card-url').textContent.toLowerCase();
+
+                if (title.includes(term) || url.includes(term)) {
+                    card.style.display = 'flex';
+                    hasVisible = true;
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+
+            noResults.style.display = hasVisible ? 'none' : 'block';
+        });
+
+        // Staggered Animation on Load
+        cards.forEach((card, index) => {
+            card.style.animationDelay = `${index * 0.05}s`;
+        });
+    </script>
+</body>
+</html>

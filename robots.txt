@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# Standard Sitemap Location
+Sitemap: https://fbhindia.com/sitemap.xml
